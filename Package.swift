@@ -16,116 +16,116 @@ let package = Package(
         
 			.binaryTarget(
 				name: "bctoolbox-ios",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/bctoolbox-ios.xcframework.zip",
-				checksum: "00b1777518498403a0298fbb9f6dc0fde619e8692926742be01cf9f77f94caa1"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/bctoolbox-ios.xcframework.zip",
+				checksum: "4ef71d547c6aada08deb4e14ea557ff430daa3bc81a2e18cf3283dc77283f7ab"
 			),
 			
 			.binaryTarget(
 				name: "bctoolbox-tester",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/bctoolbox-tester.xcframework.zip",
-				checksum: "36e3f7bb8399def4d5cfb1170b46305acb25d13b27260264660b5910dd5c35e5"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/bctoolbox-tester.xcframework.zip",
+				checksum: "8282d6a5962f958fd8cffbbb18d6d48ec552e41410a31c21a12252c4ddb090eb"
 			),
 			
 			.binaryTarget(
 				name: "bctoolbox",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/bctoolbox.xcframework.zip",
-				checksum: "04293e37235c6f1a3857ae3e4a8c2fa6b1f8cd53a19203956e867e0746722e00"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/bctoolbox.xcframework.zip",
+				checksum: "6129359d19d303400d603918ff17d75b86aa9c55c8a77eba8544e3ed46239b70"
 			),
 			
 			.binaryTarget(
 				name: "belcard",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/belcard.xcframework.zip",
-				checksum: "25fef80780545002941a3917ea0a05845336e79ace87aee4bc4322199d4c6319"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/belcard.xcframework.zip",
+				checksum: "3e60ae134bd5d900618f64c6e7290968a5cf9f302f9f33fdba2dc75dbe160166"
 			),
 			
 			.binaryTarget(
 				name: "belle-sip",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/belle-sip.xcframework.zip",
-				checksum: "8f9d6e0d60151f0e5cc979b6ce3b59dc42d4b58759dafa12508c8d2b1c4b482f"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/belle-sip.xcframework.zip",
+				checksum: "e3402fe7b865cd59ed468d65f1e62529ee6a86598e2c7a4512064b2e34e95302"
 			),
 			
 			.binaryTarget(
 				name: "belr",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/belr.xcframework.zip",
-				checksum: "9795cac411dc8a4e680e1d87a1abccf5aba08472bb2291348d950d8120ac51cb"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/belr.xcframework.zip",
+				checksum: "4b7ce7eeee0dcdb1f16b05d2c16e3eafce9ce1e0b815368c37dbd572ecfd930d"
 			),
 			
 			.binaryTarget(
 				name: "lime",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/lime.xcframework.zip",
-				checksum: "ae6b3b51c6b190546ed9f0ed279dfdc43be0d9cc98ef5241d398d059be8ea408"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/lime.xcframework.zip",
+				checksum: "8020081b07076a67c473a92fcfc8ed3b923868e74d721eb153fc9c43613e6cf0"
 			),
 			
 			.binaryTarget(
 				name: "linphone",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/linphone.xcframework.zip",
-				checksum: "35f5609794035755cba024928193a2907c7eb24bec8f9bda76a0b9046261b2f5"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/linphone.xcframework.zip",
+				checksum: "2470bc9f3470220115d753d3afc2bfbeb653515b35d84dbec03884db5d2864e1"
 			),
 			
 			.binaryTarget(
 				name: "linphonetester",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/linphonetester.xcframework.zip",
-				checksum: "37fe3e44e9df42ddbeebf6cb237a2451b630f3262abdd844685457f446cba7b4"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/linphonetester.xcframework.zip",
+				checksum: "a06a50c3885bc281e7501b5c92a5830cdd5e6fb0806da67afb2879b0b28564c6"
 			),
 			
 			.binaryTarget(
 				name: "mbedcrypto",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/mbedcrypto.xcframework.zip",
-				checksum: "5d7643e0ddaa08509da4549187c3f4ff2415053dd1a7f0d1d58e2820d1d723e3"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/mbedcrypto.xcframework.zip",
+				checksum: "e139612b573fbeb6457c6601e6c64d37dd555c027123f0761dd2822c791b9874"
 			),
 			
 			.binaryTarget(
 				name: "mbedtls",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/mbedtls.xcframework.zip",
-				checksum: "1520edef3c77085cc9b81b610e0838cc34992d712755721dc5f3000aa70ee797"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/mbedtls.xcframework.zip",
+				checksum: "c194b8df9c379543d02604fed6a4e6032b297dc8b9e798336d256c4c1dfee93f"
 			),
 			
 			.binaryTarget(
 				name: "mbedx509",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/mbedx509.xcframework.zip",
-				checksum: "dc527d4531c8167e5c31177632e9193651f52b26dd91d58279d7badc69fb1dd7"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/mbedx509.xcframework.zip",
+				checksum: "1e95d876e350bb130336bbc97bf9782d53f9b0e9b0934211baff07f90573a5fc"
 			),
 			
 			.binaryTarget(
 				name: "mediastreamer2",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/mediastreamer2.xcframework.zip",
-				checksum: "85a9623e72d28ed463993ab953c7cd7bfe8768a83ca7f1ac0b75386115e1d221"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/mediastreamer2.xcframework.zip",
+				checksum: "028b9dd9e1f49df4441187499c9011c4089a24db93b3501c3cc7e91485e3718a"
 			),
 			
 			.binaryTarget(
 				name: "msamr",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/msamr.xcframework.zip",
-				checksum: "b1ca2e64ce17a03b35d75dd99821fa4ea20e6b12c896c80a4c58f68e8ce53f55"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/msamr.xcframework.zip",
+				checksum: "b060ebf8bbef6cff4586d68f9eb0c192be5e02f83a7c91f2563e71a9cc295187"
 			),
 			
 			.binaryTarget(
 				name: "mscodec2",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/mscodec2.xcframework.zip",
-				checksum: "d53cf0d25ea48a4c975609596a7ff032a970bb71305447bb7f79e218b2512657"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/mscodec2.xcframework.zip",
+				checksum: "2eef58f4aa0e98bd847125df163d55177b172e9b3a8de5603d5a4faf84c97a2f"
 			),
 			
 			.binaryTarget(
 				name: "msopenh264",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/msopenh264.xcframework.zip",
-				checksum: "a9795a5bfb222388bf165319fba6b01b2bb345e74f73dc7d6b329f12dcf6ff35"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/msopenh264.xcframework.zip",
+				checksum: "f27d40e45cbdf1ae61be18685cfc388ad2ae2c99f362d85837788705f26a0331"
 			),
 			
 			.binaryTarget(
 				name: "ortp",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/ortp.xcframework.zip",
-				checksum: "bf6dcc93e54798252b2cca408400b15e0e7a7ee10c3d5b9d65f88227f4fe2cd9"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/ortp.xcframework.zip",
+				checksum: "4f31f8b630fef404b8f33d1d6f7b6270b6b5d564a39dd74eba2173104b1c3fb0"
 			),
 			
 			.binaryTarget(
 				name: "soci_core",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/soci_core.xcframework.zip",
-				checksum: "01613b23b18b7f29960fbf50f984176b653630c22b4a712a5c8239461e20e1ba"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/soci_core.xcframework.zip",
+				checksum: "67d0e75353eeb65dd62b62241dd0d25950605bc73b196a4bddbc3abe51679362"
 			),
 			
 			.binaryTarget(
 				name: "soci_sqlite3",
-				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.260+1159e4445b/XCFrameworks/soci_sqlite3.xcframework.zip",
-				checksum: "e4aa693205c6fa39682069171320d57cb49119db31557c3f57263ad096849ce7"
+				url: "https://download.linphone.org/snapshots/ios//spm/novideo/linphone-sdk-swift-ios-5.6.0-alpha.263+1485385b8a/XCFrameworks/soci_sqlite3.xcframework.zip",
+				checksum: "20b95d029b99191513197d6ba697bc96c7ea35b3104ca9384c5e24a8a607c929"
 			),
 			
 		.target(
