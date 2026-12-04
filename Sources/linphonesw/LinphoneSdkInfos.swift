@@ -1,4 +1,4 @@
 public struct LinphoneSdkInfos {
-	public static let version = "5.6.0-alpha.272+89c1093f4b"
-	public static let branch = "pipelines/123107"
+	public static let version = "5.6.0-alpha.273+81c4765ac2"
+	public static let branch = "pipelines/123123"
 }
