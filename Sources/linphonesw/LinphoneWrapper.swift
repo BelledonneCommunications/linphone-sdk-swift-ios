@@ -36099,7 +36099,6 @@ public class Ldap : LinphoneObject
 		case ServerNoScheme = 4
 		/// The server is not a LDAP scheme. 
 		case ServerNotLdap = 8
-		/// LDAP over SSL is non-standardized and deprecated: ldaps has been specified. 
 		case ServerLdaps = 16
 		/// Base Object has been specified. 
 		case BaseObjectEmpty = 32
@@ -36512,10 +36511,10 @@ public class LdapParams : LinphoneObject
 	}
 		
 	/// LDAP Server. 
-	/// eg: ldap:/// for a localhost server or ldap://ldap.example.org/ Default value:
-	/// "ldap:///". This field is required.
-	/// You must use 'ldap' scheme. 'ldaps' for LDAP over SSL is non-standardized and
-	/// deprecated.
+	/// eg: ldap:/// for a localhost server, ldap://ldap.example.org/ or
+	/// ldaps://ldap.example.org/ Default value: "ldap:///". This field is required.
+	/// Both 'ldap' (plain or with StartTLS) and 'ldaps' (implicit TLS, default port
+	/// 636) schemes are supported.
 	/// - Parameter server: LDAP Server address.    
 	/// - Deprecated: 18/11/2024 use
 	/// ``RemoteContactDirectory/setServerUrl(serverUrl:)`` instead. 
@@ -36662,25 +36661,24 @@ public class LdapParams : LinphoneObject
 		}
 	}
 		
-	/// Encrypt transactions by LDAP over TLS(StartTLS). 
-	/// You must use 'ldap' scheme. 'ldaps' for LDAP over SSL is non-standardized and
-	/// deprecated. StartTLS in an extension to the LDAP protocol which uses the TLS
-	/// protocol to encrypt communication. It works by establishing a normal - i.e.
-	/// unsecured - connection with the LDAP server before a handshake negotiation
-	/// between the server and the web services is carried out. Here, the server sends
-	/// its certificate to prove its identity before the secure connection is
-	/// established. Default value : true.
-	/// - Parameter enable: Enable or not the use of TLS. 
+	/// Encrypt transactions by LDAP over TLS (StartTLS) when using the 'ldap' scheme. 
+	/// StartTLS is an extension to the LDAP protocol which uses the TLS protocol to
+	/// encrypt communication. It works by establishing a normal - i.e. unsecured -
+	/// connection with the LDAP server before a handshake negotiation between the
+	/// server and the client is carried out. Here, the server sends its certificate to
+	/// prove its identity before the secure connection is established. Default value :
+	/// true.
+	/// - Note: This option only applies to 'ldap://' URLs. When using an 'ldaps://'
+	/// URL, this setting is ignored (even if set to false) and implicit TLS is always
+	/// used (default port 636).
+	/// - Parameter enable: Enable or not the use of TLS (StartTLS). 
 	
-	/// Return if transactions are encrypted by LDAP over TLS(StartTLS). 
-	/// You must use \'ldap\' scheme. \'ldaps\' for LDAP over SSL is non-standardized
-	/// and deprecated. StartTLS in an extension to the LDAP protocol which uses the
-	/// TLS protocol to encrypt communication. It works by establishing a normal - i.e.
-	/// unsecured - connection with the LDAP server before a handshake negotiation
-	/// between the server and the web services is carried out. Here, the server sends
-	/// its certificate to prove its identity before the secure connection is
-	/// established.
-	/// - Returns: Enable or not the use of TLS. 
+	/// Return if transactions are encrypted by LDAP over TLS (StartTLS) when using the
+	/// 'ldap' scheme. 
+	/// - Note: This option only applies to 'ldap://' URLs. When using an 'ldaps://'
+	/// URL, this setting is ignored (even if set to false) and implicit TLS is always
+	/// used (default port 636).
+	/// - Returns: Enable or not the use of TLS (StartTLS). 
 	public var tlsEnabled: Bool
 	{
 	
