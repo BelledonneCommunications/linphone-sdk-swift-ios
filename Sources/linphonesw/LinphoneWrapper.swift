@@ -6664,6 +6664,15 @@ public class Account : LinphoneObject
 	
 	
 	
+	/// Backs up the list of group chat rooms of this account. 
+	/// - Warning: The ``Account`` must have set a valid backup HTTP server. 
+	public func postHttpBackup() 
+	{
+		linphone_account_post_http_backup(cPtr)
+	}
+	
+	
+	
 	/// Refresh a proxy registration. 
 	/// This is useful if for example you resuming from suspend, thus IP address may
 	/// have changed. 
@@ -8325,6 +8334,27 @@ public class AccountParams : LinphoneObject
 		}
 	}
 		
+	/// Sets the backup refresh period for this account. 
+	/// - Parameter period: the refresh period in seconds or 0 to disable automatic
+	/// refreshing. 
+	/// - Warning: This setting is only useful to be set if a ``AccountParams`` has a
+	/// HTTP backup server set. 
+	
+	/// Get the backup refresh period in seconds. 
+	/// - Returns: The backup refresh period set on this account. 
+	public var automaticBackupRefreshPeriod: Int
+	{
+	
+		get
+		{ 
+						return Int(linphone_account_params_get_automatic_backup_refresh_period(cPtr))
+		}
+		set
+		{
+			linphone_account_params_set_automatic_backup_refresh_period(cPtr, CInt(newValue))
+		}
+	}
+		
 	/// Enable the use of RTCP feedback (also known as AVPF profile). 
 	/// - Parameter mode: the enablement mode, which can be ``Default`` (use ``Core``'s
 	/// mode), ``Enabled`` (avpf is enabled), or ``Disabled`` (disabled). 
@@ -8363,15 +8393,13 @@ public class AccountParams : LinphoneObject
 		}
 	}
 		
-	/// Set the URL of the HTTP backup server used by ``Core/postHttpBackup()`` for
-	/// this account. 
+	/// Set the URL of the HTTP backup server for this account. 
 	/// An empty or nil URL disables the backup of this account. Params created with
 	/// ``Core/createAccountParams()`` start with the URL set with
 	/// ``Core/setBackupServerUrl(url:)``. 
 	/// - Parameter url: The URL of the backup server.    
 	
-	/// Get the URL of the HTTP backup server used by ``Core/postHttpBackup()`` for
-	/// this account. 
+	/// Get the URL of the HTTP backup server for this account. 
 	/// - Returns: The URL of the backup server set on this account.    
 	public var backupServerUrl: String?
 	{
@@ -22906,6 +22934,27 @@ public class Core : LinphoneObject
 		}
 	}
 		
+	/// Globally sets the default backup refresh period applied when creating a set of
+	/// ``AccountParams`` with ``createAccountParams()`` start with this URL. 
+	/// - Parameter period: the refresh period in seconds or 0 to disable automatic
+	/// refreshing. 
+	
+	/// Gets the default backup refresh period applied to a ``Account`` if its backup
+	/// set is set. 
+	/// - Returns: refresh period in seconds. 
+	public var automaticBackupRefreshPeriod: Int
+	{
+	
+		get
+		{ 
+						return Int(linphone_core_get_automatic_backup_refresh_period(cPtr))
+		}
+		set
+		{
+			linphone_core_set_automatic_backup_refresh_period(cPtr, CInt(newValue))
+		}
+	}
+		
 	/// Enables or disables automatic HTTP proxy detection. 
 	/// - Parameter enable: true to enable automatic HTTP proxy detection, false to
 	/// disable. 
@@ -22968,9 +23017,8 @@ public class Core : LinphoneObject
 		}
 	}
 		
-	/// Globally sets the default URL of the HTTP backup server used by
-	/// ``postHttpBackup()``. 
-	/// Account params created afterwards with ``createAccountParams()`` start with
+	/// Globally sets the default URL of the HTTP backup server. 
+	/// ``AccountParams`` created afterwards with ``createAccountParams()`` start with
 	/// this URL. An account can use another server, or none, with
 	/// ``AccountParams/setBackupServerUrl(url:)``. 
 	/// - Parameter url: URL of the backup server.    
@@ -36714,7 +36762,6 @@ public class Ldap : LinphoneObject
 		case ServerNoScheme = 4
 		/// The server is not a LDAP scheme. 
 		case ServerNotLdap = 8
-		/// LDAP over SSL is non-standardized and deprecated: ldaps has been specified. 
 		case ServerLdaps = 16
 		/// Base Object has been specified. 
 		case BaseObjectEmpty = 32
@@ -37127,10 +37174,10 @@ public class LdapParams : LinphoneObject
 	}
 		
 	/// LDAP Server. 
-	/// eg: ldap:/// for a localhost server or ldap://ldap.example.org/ Default value:
-	/// "ldap:///". This field is required.
-	/// You must use 'ldap' scheme. 'ldaps' for LDAP over SSL is non-standardized and
-	/// deprecated.
+	/// eg: ldap:/// for a localhost server, ldap://ldap.example.org/ or
+	/// ldaps://ldap.example.org/ Default value: "ldap:///". This field is required.
+	/// Both 'ldap' (plain or with StartTLS) and 'ldaps' (implicit TLS, default port
+	/// 636) schemes are supported.
 	/// - Parameter server: LDAP Server address.    
 	/// - Deprecated: 18/11/2024 use
 	/// ``RemoteContactDirectory/setServerUrl(serverUrl:)`` instead. 
@@ -37277,25 +37324,24 @@ public class LdapParams : LinphoneObject
 		}
 	}
 		
-	/// Encrypt transactions by LDAP over TLS(StartTLS). 
-	/// You must use 'ldap' scheme. 'ldaps' for LDAP over SSL is non-standardized and
-	/// deprecated. StartTLS in an extension to the LDAP protocol which uses the TLS
-	/// protocol to encrypt communication. It works by establishing a normal - i.e.
-	/// unsecured - connection with the LDAP server before a handshake negotiation
-	/// between the server and the web services is carried out. Here, the server sends
-	/// its certificate to prove its identity before the secure connection is
-	/// established. Default value : true.
-	/// - Parameter enable: Enable or not the use of TLS. 
+	/// Encrypt transactions by LDAP over TLS (StartTLS) when using the 'ldap' scheme. 
+	/// StartTLS is an extension to the LDAP protocol which uses the TLS protocol to
+	/// encrypt communication. It works by establishing a normal - i.e. unsecured -
+	/// connection with the LDAP server before a handshake negotiation between the
+	/// server and the client is carried out. Here, the server sends its certificate to
+	/// prove its identity before the secure connection is established. Default value :
+	/// true.
+	/// - Note: This option only applies to 'ldap://' URLs. When using an 'ldaps://'
+	/// URL, this setting is ignored (even if set to false) and implicit TLS is always
+	/// used (default port 636).
+	/// - Parameter enable: Enable or not the use of TLS (StartTLS). 
 	
-	/// Return if transactions are encrypted by LDAP over TLS(StartTLS). 
-	/// You must use \'ldap\' scheme. \'ldaps\' for LDAP over SSL is non-standardized
-	/// and deprecated. StartTLS in an extension to the LDAP protocol which uses the
-	/// TLS protocol to encrypt communication. It works by establishing a normal - i.e.
-	/// unsecured - connection with the LDAP server before a handshake negotiation
-	/// between the server and the web services is carried out. Here, the server sends
-	/// its certificate to prove its identity before the secure connection is
-	/// established.
-	/// - Returns: Enable or not the use of TLS. 
+	/// Return if transactions are encrypted by LDAP over TLS (StartTLS) when using the
+	/// 'ldap' scheme. 
+	/// - Note: This option only applies to 'ldap://' URLs. When using an 'ldaps://'
+	/// URL, this setting is ignored (even if set to false) and implicit TLS is always
+	/// used (default port 636).
+	/// - Returns: Enable or not the use of TLS (StartTLS). 
 	public var tlsEnabled: Bool
 	{
 	
