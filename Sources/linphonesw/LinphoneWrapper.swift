@@ -20347,6 +20347,27 @@ public class ConferenceParams : LinphoneObject
 		}
 	}
 		
+	/// Enable the conference server to sends an INVITE message to new devices when
+	/// they are registering. 
+	/// Use ``Core/enableConferenceInviteNewDevices(sendInvite:)`` for setting default
+	/// value. - Note: Applicable only when the core is used as conference server. 
+	
+	/// Return if the conference server sends an INVITE message to new devices when
+	/// they are registering. 
+	/// - Note: Applicable only when the core is used as conference server. 
+	public var inviteNewDevicesEnabled: Bool
+	{
+	
+		get
+		{ 
+						return linphone_conference_params_invite_new_devices_enabled(cPtr) != 0
+		}
+		set
+		{
+			linphone_conference_params_enable_invite_new_devices(cPtr, newValue==true ? 1:0)
+		}
+	}
+		
 	
 	/// Check whether audio capabilities are enabled. 
 	/// - Returns: true if the conference supports audio capabilities, false otherwise 
@@ -23613,6 +23634,28 @@ public class Core : LinphoneObject
 				bctbx_list_free_with_data(cList, belle_sip_object_unref)
 			return swiftList
 
+	}
+		
+	/// Enable the conference server to sends an INVITE message to new devices when
+	/// they are registering. 
+	/// - Note: Applicable only when the core is used as conference server. 
+	
+	/// Return if the conference server sends an INVITE message to new devices when
+	/// they are registering. 
+	/// Use ``ConferenceParams/enableInviteNewDevices(enable:)`` to overwrite this
+	/// default configuration for specific conference. - Note: Applicable only when the
+	/// core is used as conference server. 
+	public var conferenceInviteNewDevicesEnabled: Bool
+	{
+	
+		get
+		{ 
+						return linphone_core_conference_invite_new_devices_enabled(cPtr) != 0
+		}
+		set
+		{
+			linphone_core_enable_conference_invite_new_devices(cPtr, newValue==true ? 1:0)
+		}
 	}
 		
 	
@@ -30198,6 +30241,7 @@ public class Core : LinphoneObject
 	
 	
 	/// Retrieve the conference information linked to the provided URI if any. 
+	/// - Note: Applicable only when the core is used as conference server. 
 	/// - Parameter uri: Uri of the conference as provided by the CCMP server backend. 
 	///   
 	/// - Returns: The ``ConferenceInfo`` found if any, nil otherwise.       
