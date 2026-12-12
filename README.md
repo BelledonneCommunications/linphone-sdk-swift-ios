@@ -20,8 +20,8 @@
 
 # Build information
 
-version : 5.6.0-alpha.297+de8f8a03ba
-branch : pipelines/123524
+version : 5.6.0-alpha.302+0732da18cb
+branch : pipelines/123600
 architecture : arm64 x86_64
 
 Enabled features:
@@ -87,8 +87,8 @@ Ensure it contains:
 - from terminal navigate to <build folder>/linphone-sdk-swift-ios
 - git init
 - git add .
-- git commit -a -m "Swift package 5.6.0-alpha.297+de8f8a03ba"
-- git tag -a 5.6.0-alpha.297+de8f8a03ba -m "linphone-sdk 5.6.0-alpha.297+de8f8a03ba"
+- git commit -a -m "Swift package 5.6.0-alpha.302+0732da18cb"
+- git tag -a 5.6.0-alpha.302+0732da18cb -m "linphone-sdk 5.6.0-alpha.302+0732da18cb"
 - Open your Xcode Project
 - Menu File -> Add Package Dependencies
 - On top right entry field enter file://<build folder>/linphone-sdk-swift-ios
