@@ -29943,9 +29943,38 @@ public class Core : LinphoneObject
 	/// - Parameter event: the event name    
 	/// - Parameter expires: the whished duration of the subscription 
 	/// - Returns: a ``Event`` holding the context of the created subcription.    
+	/// - Deprecated: 07/12/2026 Use
+	/// ``createSubscribe(resource:account:event:expires:)`` with account instead of
+	/// proxy config. 
+	@available(*, deprecated)
 	public func createSubscribe(resource:Address, proxy:ProxyConfig, event:String, expires:Int) throws -> Event
 	{
 		let cPointer = linphone_core_create_subscribe_2(cPtr, resource.cPtr, proxy.cPtr, event, CInt(expires))
+		if (cPointer == nil) {
+			throw LinphoneError.exception(result: "create null Event value")
+		}
+		let result = Event.getSwiftObject(cObject: cPointer!)
+		belle_sip_object_unref(UnsafeMutableRawPointer(cPointer))
+		return result
+	}
+	
+	
+	
+	/// Creates an outgoing subscription, specifying the destination resource, the
+	/// account to use and the event name. 
+	/// If accepted, the subscription runs for a finite period, but is automatically
+	/// renewed if not terminated before. Unlike
+	/// ``subscribe(resource:event:expires:body:)`` the subscription isn't sent
+	/// immediately. It will be sent when calling ``Event/sendSubscribe(body:)``, which
+	/// also takes the optional content body. 
+	/// - Parameter resource: the destination resource    
+	/// - Parameter account: the account to use    
+	/// - Parameter event: the event name    
+	/// - Parameter expires: the wished duration of the subscription 
+	/// - Returns: a ``Event`` holding the context of the created subscription.    
+	public func createSubscribe(resource:Address, account:Account, event:String, expires:Int) throws -> Event
+	{
+		let cPointer = linphone_core_create_subscribe_3(cPtr, resource.cPtr, account.cPtr, event, CInt(expires))
 		if (cPointer == nil) {
 			throw LinphoneError.exception(result: "create null Event value")
 		}
