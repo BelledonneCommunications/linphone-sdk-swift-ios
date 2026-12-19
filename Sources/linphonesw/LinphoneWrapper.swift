@@ -27633,6 +27633,24 @@ public class Core : LinphoneObject
 
 	}
 		
+	/// Enable or disable TURN IPv6 allocation. 
+	/// - Parameter enable: true to enable TURN IPv6 allocation, false to disable it. 
+	
+	/// Tells whether TURN IPv6 allocation is enabled. 
+	/// - Returns: true if TURN IPv6 allocation is enabled, false if disabled. 
+	public var turnIpv6AllocationEnabled: Bool
+	{
+	
+		get
+		{ 
+						return linphone_core_turn_ipv6_allocation_enabled(cPtr) != 0
+		}
+		set
+		{
+			linphone_core_enable_turn_ipv6_allocation(cPtr, newValue==true ? 1:0)
+		}
+	}
+		
 	
 	/// Returns the global unread chat message count. 
 	/// - Returns: The global unread chat message count. 
