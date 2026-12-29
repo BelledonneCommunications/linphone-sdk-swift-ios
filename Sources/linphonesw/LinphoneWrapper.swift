@@ -14673,11 +14673,35 @@ public class CallParams : LinphoneObject
 	/// Get a custom SIP header. 
 	/// - Parameter headerName: The name of the header to get.    
 	/// - Returns: The content of the header or nil if not found.    
+	/// - Warning: If there are multiple headers with the same name, this method
+	/// returns the first one. 
+	/// - Deprecated: 17/12/2026 Use ``getCustomHeaderFieldValues(headerName:)``
+	/// instead. 
+	@available(*, deprecated)
 	public func getCustomHeader(headerName:String) -> String
 	{
 		let cstr = linphone_call_params_get_custom_header(cPtr, headerName)
 		let result = charArrayToString(charPointer: cstr)
 		return result
+	}
+	
+	
+	
+	/// Get a list of raw values of all headers with a given name. 
+	/// - Parameter headerName: The name of the header to get.    
+	/// - Returns: The list of contents A list of const char * objects.    of the
+	/// header or nil if not found.    
+	public func getCustomHeaderFieldValues(headerName:String) -> [String]
+	{
+		var swiftList = [String]()
+		let cList = linphone_call_params_get_custom_header_field_values(cPtr, headerName)
+		var listTemp = cList
+		while (listTemp != nil) {
+			swiftList.append(String(cString: unsafeBitCast(listTemp!.pointee.data, to: UnsafePointer<CChar>.self)))
+			listTemp = UnsafeMutablePointer<bctbx_list_t>(listTemp!.pointee.next)
+		}
+			bctbx_list_free(cList)
+		return swiftList
 	}
 	
 	
@@ -16209,11 +16233,35 @@ public class ChatMessage : LinphoneObject
 	/// Retrieves a custom header value given its name. 
 	/// - Parameter headerName: header name searched    
 	/// - Returns: the custom header value or nil if not found.    
+	/// - Warning: If there are multiple headers with the same name, this method
+	/// returns the first one. 
+	/// - Deprecated: 17/12/2026 Use ``getCustomHeaderFieldValues(headerName:)``
+	/// instead. 
+	@available(*, deprecated)
 	public func getCustomHeader(headerName:String) -> String
 	{
 		let cstr = linphone_chat_message_get_custom_header(cPtr, headerName)
 		let result = charArrayToString(charPointer: cstr)
 		return result
+	}
+	
+	
+	
+	/// Get the raw values of headers for a given name. 
+	/// - Parameter headerName: header name searched    
+	/// - Returns: the list of custom header values A list of const char * objects.   
+	/// or nil if not found.    
+	public func getCustomHeaderFieldValues(headerName:String) -> [String]
+	{
+		var swiftList = [String]()
+		let cList = linphone_chat_message_get_custom_header_field_values(cPtr, headerName)
+		var listTemp = cList
+		while (listTemp != nil) {
+			swiftList.append(String(cString: unsafeBitCast(listTemp!.pointee.data, to: UnsafePointer<CChar>.self)))
+			listTemp = UnsafeMutablePointer<bctbx_list_t>(listTemp!.pointee.next)
+		}
+			bctbx_list_free(cList)
+		return swiftList
 	}
 	
 	
@@ -33090,11 +33138,34 @@ public class Event : LinphoneObject
 	/// Obtain the value of a given header for an incoming subscription. 
 	/// - Parameter name: header's name    
 	/// - Returns: the header's value or nil if such header doesn't exist.    
+	/// - Warning: If there are multiple headers with the same name, this method
+	/// returns the first one. 
+	/// - Deprecated: 17/12/2026 Use ``getCustomHeaderFieldValues(name:)`` instead; 
+	@available(*, deprecated)
 	public func getCustomHeader(name:String) -> String
 	{
 		let cstr = linphone_event_get_custom_header(cPtr, name)
 		let result = charArrayToString(charPointer: cstr)
 		return result
+	}
+	
+	
+	
+	/// Obtain the values of a given header for an incoming subscription. 
+	/// - Parameter name: header's name    
+	/// - Returns: the header's values A list of const char * objects.    or nil if
+	/// such header doesn't exist.    
+	public func getCustomHeaderFieldValues(name:String) -> [String]
+	{
+		var swiftList = [String]()
+		let cList = linphone_event_get_custom_header_field_values(cPtr, name)
+		var listTemp = cList
+		while (listTemp != nil) {
+			swiftList.append(String(cString: unsafeBitCast(listTemp!.pointee.data, to: UnsafePointer<CChar>.self)))
+			listTemp = UnsafeMutablePointer<bctbx_list_t>(listTemp!.pointee.next)
+		}
+			bctbx_list_free(cList)
+		return swiftList
 	}
 	
 	
