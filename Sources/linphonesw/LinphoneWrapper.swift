@@ -24848,6 +24848,37 @@ public class Core : LinphoneObject
 		}
 	}
 		
+	/// Enables or disables the assumption that rtcp-mux will be negotiated when
+	/// gathering ICE candidates, in which case no ICE candidates are gathered for the
+	/// RTCP component of each media stream. 
+	/// This option only has an effect when rtcp-mux is enabled, see
+	/// ``rtcpMuxEnabled()``, and only for calls using ICE. If rtcp-mux is finally not
+	/// negotiated for a media stream, the call continues without RTCP support for that
+	/// stream: it is neither rejected nor renegotiated. It is disabled by default. 
+	/// - Parameter value: a boolean to indicate whether the feature is to be enabled. 
+	
+	/// Returns whether the gathering of ICE candidates may assume that rtcp-mux will
+	/// be negotiated, in which case no ICE candidates are gathered for the RTCP
+	/// component of each media stream. 
+	/// This option only has an effect when rtcp-mux is enabled, see
+	/// ``rtcpMuxEnabled()``, and only for calls using ICE. If rtcp-mux is finally not
+	/// negotiated for a media stream, the call continues without RTCP support for that
+	/// stream: it is neither rejected nor renegotiated. It is disabled by default. 
+	/// - Returns: a boolean indicating whether ICE candidate gathering may assume
+	/// rtcp-mux. 
+	public var iceRtcpMuxAssumptionEnabled: Bool
+	{
+	
+		get
+		{ 
+						return linphone_core_ice_rtcp_mux_assumption_enabled(cPtr) != 0
+		}
+		set
+		{
+			linphone_core_enable_ice_rtcp_mux_assumption(cPtr, newValue==true ? 1:0)
+		}
+	}
+		
 	
 	/// Gets the default identity SIP address. 
 	/// This is a helper function. If no default proxy is set, this will return the
